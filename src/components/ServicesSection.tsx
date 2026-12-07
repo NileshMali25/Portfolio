@@ -35,7 +35,7 @@ export const ServicesSection: React.FC = () => {
                 </div>
 
                 {/* Description */}
-                <p className="md:w-1/2 text-[#0C0C0C]/75 font-normal leading-relaxed text-[13px] sm:text-base md:text-lg pl-8 sm:pl-0">
+                <p className="md:w-1/2 text-[#0C0C0C]/75 font-normal leading-relaxed text-[13px] sm:text-base md:text-lg">
                   {item.description}
                 </p>
               </div>

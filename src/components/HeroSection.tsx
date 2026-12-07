@@ -21,7 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
   };
 
   return (
-    <section className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-6 md:px-12 pt-3 sm:pt-6 pb-10 sm:pb-16 select-none">
+    <section className="relative min-h-[min(100dvh,880px)] w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-6 md:px-10 lg:px-12 pt-3 sm:pt-6 pb-10 sm:pb-14 select-none">
       
       {/* Navbar */}
       <FadeIn delay={0} y={-20} className="w-full z-40">
@@ -35,7 +35,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8 text-xs lg:text-sm font-medium uppercase tracking-wider text-[#D7E2EA]">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8 text-xs lg:text-sm font-medium uppercase tracking-wider text-[#D7E2EA]">
             <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('#about'); }} className="hover:text-[#38BDF8] transition-colors">About</a>
             <a href="#skills" onClick={(e) => { e.preventDefault(); handleNavClick('#skills'); }} className="hover:text-[#38BDF8] transition-colors">Skills</a>
             <a href="#projects" onClick={(e) => { e.preventDefault(); handleNavClick('#projects'); }} className="hover:text-[#38BDF8] transition-colors">Projects</a>
@@ -127,20 +127,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
       </FadeIn>
 
       {/* Main Hero Content Area Grid */}
-      <div className="w-full max-w-7xl mx-auto my-auto py-6 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center z-10">
+      <div className="w-full max-w-7xl mx-auto my-auto py-6 sm:py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-12 items-center z-10">
         
         {/* Left Column (Text, Tagline, CTA Buttons) */}
-        <div className="lg:col-span-7 flex flex-col gap-3.5 sm:gap-6">
+        <div className="md:col-span-7 flex flex-col gap-3.5 sm:gap-5 lg:gap-6">
           
-          <FadeIn delay={0.1} y={30}>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1A1C23] border border-[#B600A8]/40 text-[#38BDF8] font-mono text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest max-w-full">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping shrink-0" />
-              <span className="truncate">Available for AI &amp; Full Stack Development</span>
-            </div>
-          </FadeIn>
-
           <FadeIn delay={0.15} y={40}>
-            <h1 className="hero-heading font-black uppercase tracking-tight leading-[0.98] text-[clamp(2.3rem,10vw,6rem)]">
+            <h1 className="hero-heading font-black uppercase tracking-tight leading-[0.98] text-[clamp(2.35rem,10vw,3.75rem)] md:text-[clamp(2.75rem,5.2vw,5.75rem)]">
               Hi, I'm <br />
               <span className="text-white">Nilesh Mali</span>
             </h1>
@@ -195,12 +188,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         </div>
 
         {/* Right Column (User's Mockup Image with perfect aspect ratio fit) */}
-        <div className="lg:col-span-5 flex justify-center relative mt-2 mb-3 lg:my-0">
+        <div className="md:col-span-5 flex justify-center relative mt-2 mb-3 md:my-0">
           
           {/* Background Ambient Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 sm:w-80 h-56 sm:h-80 rounded-full bg-[#B600A8]/30 blur-[70px] sm:blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 sm:w-72 lg:w-80 h-56 sm:h-72 lg:h-80 rounded-full bg-[#B600A8]/30 blur-[70px] sm:blur-[100px] pointer-events-none" />
 
-          <FadeIn delay={0.4} y={30} className="relative z-10 w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[480px]">
+          <FadeIn delay={0.4} y={30} className="relative z-10 w-full max-w-[360px] sm:max-w-[420px] md:max-w-[480px]">
             <Magnet padding={80} strength={2} className="w-full">
               <div className="relative group w-full aspect-[1.58/1] rounded-[20px] sm:rounded-[24px] p-1 sm:p-1.5 bg-gradient-to-b from-[#B600A8] via-[#7621B0] to-[#38BDF8] shadow-[0_0_50px_rgba(182,0,168,0.4)] hover:shadow-[0_0_100px_rgba(56,189,248,0.7)] transition-all duration-700">
                 <div className="relative w-full h-full rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[#0C0C0C]">

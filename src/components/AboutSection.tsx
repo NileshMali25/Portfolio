@@ -20,7 +20,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
   return (
     <section
       id="about"
-      className="relative min-h-[82dvh] sm:min-h-screen w-full flex flex-col items-center justify-center bg-[#0C0C0C] px-4 sm:px-8 md:px-10 py-14 sm:py-24 overflow-hidden select-none"
+      className="relative min-h-[min(85dvh,780px)] w-full flex flex-col items-center justify-center bg-[#0C0C0C] px-4 sm:px-8 md:px-10 py-14 sm:py-24 overflow-hidden select-none"
     >
       {/* 4 Decorative 3D Images in Corners - Subtle framing on mobile, prominent on desktop */}
       {/* Top-Left: AI themed 3D Icon */}
@@ -29,7 +29,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         x={-50}
         y={0}
         duration={0.9}
-        className="absolute top-4 left-2 sm:top-[3%] sm:left-[2%] md:left-[4%] w-[64px] sm:w-[110px] md:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
+        className="absolute top-4 left-2 sm:top-[3%] sm:left-[2%] md:left-[4%] w-[64px] sm:w-[100px] md:w-[140px] lg:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
       >
         <img src={aiIcon} alt="AI Neural Network 3D Icon" className="w-full h-auto drop-shadow-[0_10px_30px_rgba(139,92,246,0.3)] animate-pulse" />
       </FadeIn>
@@ -40,7 +40,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         x={-50}
         y={0}
         duration={0.9}
-        className="absolute bottom-4 left-2 sm:bottom-[5%] sm:left-[5%] md:left-[8%] w-[58px] sm:w-[100px] md:w-[160px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
+        className="absolute bottom-4 left-2 sm:bottom-[5%] sm:left-[5%] md:left-[8%] w-[58px] sm:w-[95px] md:w-[130px] lg:w-[160px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
       >
         <img src={dataIcon} alt="Data Science 3D Object" className="w-full h-auto drop-shadow-[0_10px_30px_rgba(59,130,246,0.3)]" />
       </FadeIn>
@@ -51,7 +51,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         x={50}
         y={0}
         duration={0.9}
-        className="absolute top-4 right-2 sm:top-[3%] sm:right-[2%] md:right-[4%] w-[64px] sm:w-[110px] md:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
+        className="absolute top-4 right-2 sm:top-[3%] sm:right-[2%] md:right-[4%] w-[64px] sm:w-[100px] md:w-[140px] lg:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
       >
         <img src={pythonIcon} alt="Python Programming 3D Icon" className="w-full h-auto drop-shadow-[0_10px_30px_rgba(245,158,11,0.3)]" />
       </FadeIn>
@@ -62,7 +62,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenContact }) => 
         x={50}
         y={0}
         duration={0.9}
-        className="absolute bottom-4 right-2 sm:bottom-[5%] sm:right-[5%] md:right-[8%] w-[64px] sm:w-[115px] md:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
+        className="absolute bottom-4 right-2 sm:bottom-[5%] sm:right-[5%] md:right-[8%] w-[64px] sm:w-[105px] md:w-[140px] lg:w-[180px] pointer-events-none z-0 opacity-30 sm:opacity-60 md:opacity-100"
       >
         <img src={fullstackIcon} alt="Full-stack Database 3D Group" className="w-full h-auto drop-shadow-[0_10px_30px_rgba(16,185,129,0.3)]" />
       </FadeIn>

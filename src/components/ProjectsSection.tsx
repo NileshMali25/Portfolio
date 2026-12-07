@@ -32,17 +32,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards })
   return (
     <div
       ref={cardRef}
-      className="sticky top-[calc(0.75rem+var(--card-top-sm))] sm:top-[calc(clamp(3.8rem,6vh,6rem)+var(--card-top-md))] h-[calc(100dvh-4.5rem)] min-h-[470px] max-h-[640px] sm:h-[85vh] sm:min-h-[540px] sm:max-h-[780px] flex items-center justify-center mb-6 sm:mb-12 w-full"
+      className="sticky top-[calc(0.75rem+var(--card-top-sm))] sm:top-[calc(clamp(3rem,5vh,5rem)+var(--card-top-md))] h-auto sm:h-[min(84dvh,760px)] sm:min-h-[460px] flex items-center justify-center mb-6 sm:mb-12 w-full"
       style={
         {
           '--card-top-sm': `${index * 10}px`,
-          '--card-top-md': `${index * 16}px`,
+          '--card-top-md': `${index * 14}px`,
         } as React.CSSProperties
       }
     >
       <motion.div
         style={{ scale }}
-        className="w-full max-w-6xl h-full rounded-[24px] sm:rounded-[38px] md:rounded-[52px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden"
+        className="w-full max-w-6xl h-auto sm:h-full rounded-[24px] sm:rounded-[38px] md:rounded-[52px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.9)] overflow-hidden"
       >
         {/* Top Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-[#D7E2EA]/20 pb-3 sm:pb-4 shrink-0">
@@ -98,7 +98,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, totalCards })
         </div>
 
         {/* Full Showcase Image Banner */}
-        <div className="relative w-full flex-1 rounded-[16px] sm:rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#101217] border border-[#252830] min-h-0 shadow-inner group flex items-center justify-center">
+        <div className="relative w-full h-[210px] sm:h-auto sm:flex-1 rounded-[16px] sm:rounded-[28px] md:rounded-[36px] overflow-hidden bg-[#101217] border border-[#252830] min-h-0 shadow-inner group flex items-center justify-center">
           {/* Blurred ambient background for non-cover images */}
           {currentImage.label !== 'Showcase' && (
             <div

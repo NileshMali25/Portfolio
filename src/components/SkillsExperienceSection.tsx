@@ -20,9 +20,9 @@ export const SkillsExperienceSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="w-full bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-8 md:px-10 py-14 sm:py-20 border-t border-[#252830] select-none"
+      className="w-full bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-8 md:px-10 py-12 sm:py-20 border-t border-[#252830] select-none"
     >
-      <div className="max-w-6xl mx-auto flex flex-col gap-14 sm:gap-20">
+      <div className="max-w-6xl mx-auto flex flex-col gap-10 sm:gap-20">
         
         {/* Technical Skills Showcase */}
         <div>

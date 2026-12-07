@@ -27,21 +27,31 @@ export const AnimatedText: React.FC<AnimatedTextProps> = ({ text, className = ''
     offset: ['start 0.8', 'end 0.2'],
   });
 
-  const characters = text.split('');
-  const total = characters.length;
+  const words = text.split(' ');
+  const total = text.length;
+  let runningIndex = 0;
 
   return (
-    <p ref={containerRef} className={`${className} flex flex-wrap justify-center`}>
-      {characters.map((char, i) => {
-        const start = i / total;
-        const end = Math.min(1, start + 1 / total);
+    <p ref={containerRef} className={`${className} flex flex-wrap justify-center gap-x-[0.28em] gap-y-0.5`}>
+      {words.map((word, wordIdx) => {
+        const wordStart = runningIndex;
+        runningIndex += word.length + 1; // +1 for the space
         return (
-          <Character
-            key={i}
-            char={char}
-            range={[start, end]}
-            progress={scrollYProgress}
-          />
+          <span key={wordIdx} className="inline-flex whitespace-nowrap">
+            {word.split('').map((char, charIdx) => {
+              const globalIdx = wordStart + charIdx;
+              const start = globalIdx / total;
+              const end = Math.min(1, start + 1 / total);
+              return (
+                <Character
+                  key={globalIdx}
+                  char={char}
+                  range={[start, end]}
+                  progress={scrollYProgress}
+                />
+              );
+            })}
+          </span>
         );
       })}
     </p>

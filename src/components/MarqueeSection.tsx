@@ -23,17 +23,18 @@ export const MarqueeSection: React.FC = () => {
     };
   }, []);
 
-  // Tripled rows for seamless width
+  // Tripled rows for seamless width; center on the middle copy (-33.333%) so neither edge ever exposes a gap on scroll
   const row1Items = [...MARQUEE_ROW_1, ...MARQUEE_ROW_1, ...MARQUEE_ROW_1];
   const row2Items = [...MARQUEE_ROW_2, ...MARQUEE_ROW_2, ...MARQUEE_ROW_2];
 
-  const row1Transform = `translateX(${scrollOffset - 200}px)`;
-  const row2Transform = `translateX(${-(scrollOffset - 200)}px)`;
+  const clampedOffset = Math.max(-1200, Math.min(1200, scrollOffset));
+  const row1Transform = `translate3d(calc(-33.333% + ${clampedOffset}px), 0, 0)`;
+  const row2Transform = `translate3d(calc(-33.333% - ${clampedOffset}px), 0, 0)`;
 
   return (
     <section
       ref={sectionRef}
-      className="w-full bg-[#0C0C0C] pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden select-none"
+      className="w-full bg-[#0C0C0C] pt-10 sm:pt-24 md:pt-32 pb-8 sm:pb-10 overflow-hidden select-none"
     >
       <div className="flex flex-col gap-3">
         {/* Row 1: Moves RIGHT on scroll */}
@@ -48,7 +49,7 @@ export const MarqueeSection: React.FC = () => {
           {row1Items.map((item, index) => (
             <div
               key={`row1-${item.id}-${index}`}
-              className="w-[300px] h-[190px] sm:w-[380px] sm:h-[240px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden bg-[#121318] border border-[#252830]/50 hover:border-[#B600A8]/80 hover:shadow-[0_0_30px_rgba(182,0,168,0.2)] transition-all duration-300"
+              className="w-[260px] h-[168px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden bg-[#121318] border border-[#252830]/50 hover:border-[#B600A8]/80 hover:shadow-[0_0_30px_rgba(182,0,168,0.2)] transition-all duration-300"
             >
               <TechCardVisual
                 title={item.title}
@@ -73,7 +74,7 @@ export const MarqueeSection: React.FC = () => {
           {row2Items.map((item, index) => (
             <div
               key={`row2-${item.id}-${index}`}
-              className="w-[300px] h-[190px] sm:w-[380px] sm:h-[240px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden bg-[#121318] border border-[#252830]/50 hover:border-[#38BDF8]/80 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)] transition-all duration-300"
+              className="w-[260px] h-[168px] sm:w-[360px] sm:h-[230px] md:w-[420px] md:h-[270px] flex-shrink-0 rounded-2xl overflow-hidden bg-[#121318] border border-[#252830]/50 hover:border-[#38BDF8]/80 hover:shadow-[0_0_30px_rgba(56,189,248,0.2)] transition-all duration-300"
             >
               <TechCardVisual
                 title={item.title}

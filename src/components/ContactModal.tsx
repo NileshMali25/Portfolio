@@ -91,8 +91,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           >
             {/* Close Button */}
             <button
+              type="button"
               onClick={handleReset}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-full bg-[#1F232D] text-[#D7E2EA] hover:text-white hover:bg-[#B600A8] transition-colors cursor-pointer z-10"
+              aria-label="Close contact modal"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-full bg-[#1F232D] text-[#D7E2EA] hover:text-white hover:bg-[#B600A8] transition-colors cursor-pointer z-10"
             >
               <X className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
@@ -171,7 +173,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                   Delivered straight to <span className="text-[#38BDF8]">nilu12969@gmail.com</span> or chat via WhatsApp.
                 </p>
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 sm:gap-4">
                   <div>
                     <label className="block text-xs font-mono uppercase text-[#94A3B8] mb-1">Your Name</label>
                     <input
@@ -180,7 +182,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       placeholder="e.g. Alex Mercer"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-sm transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-base sm:text-sm transition-colors"
                     />
                   </div>
 
@@ -192,7 +194,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       placeholder="alex@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-sm transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-base sm:text-sm transition-colors"
                     />
                   </div>
 
@@ -204,7 +206,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                       placeholder="Tell Nilesh about your project or inquiry..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-sm transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0C0C0C] border border-[#252830] text-white focus:outline-none focus:border-[#38BDF8] text-base sm:text-sm transition-colors resize-none"
                     />
                   </div>
 

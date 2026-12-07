@@ -21,15 +21,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
   };
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-6 md:px-12 pt-4 sm:pt-6 pb-12 sm:pb-16 select-none">
+    <section className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-x-clip bg-[#0C0C0C] text-[#D7E2EA] px-4 sm:px-6 md:px-12 pt-3 sm:pt-6 pb-10 sm:pb-16 select-none">
       
       {/* Navbar */}
       <FadeIn delay={0} y={-20} className="w-full z-40">
-        <nav className="w-full flex items-center justify-between py-3 sm:py-4 border-b border-white/10">
+        <nav className="w-full flex items-center justify-between gap-2 py-3 sm:py-4 border-b border-white/10">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#B600A8] animate-pulse" />
-            <span className="font-mono font-bold text-base sm:text-lg text-white uppercase tracking-widest">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#B600A8] animate-pulse shrink-0" />
+            <span className="font-mono font-bold text-sm sm:text-lg text-white uppercase tracking-wider sm:tracking-widest truncate">
               Nilesh Mali
             </span>
           </div>
@@ -43,20 +43,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Right Action & Hamburger */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <ContactButton
               label="Get In Touch"
               onClick={onOpenContact}
               href="#contact"
-              className="!px-4 sm:!px-6 !py-2 sm:!py-2.5 !text-[11px] sm:!text-xs"
+              className="!px-3.5 sm:!px-6 !py-2 sm:!py-2.5 !text-[10px] sm:!text-xs"
             />
 
             {/* Mobile Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl bg-[#1A1C23] border border-white/10 text-white hover:text-[#38BDF8] transition-colors cursor-pointer"
+              className="md:hidden min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-xl bg-[#1A1C23] border border-white/10 text-white hover:text-[#38BDF8] transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -71,13 +72,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
               animate={{ opacity: 1, height: 'auto', y: 0 }}
               exit={{ opacity: 0, height: 0, y: -10 }}
               transition={{ duration: 0.25 }}
-              className="md:hidden mt-2 p-5 rounded-2xl bg-[#121318]/95 backdrop-blur-xl border border-[#252830] shadow-2xl flex flex-col gap-4 overflow-hidden z-50"
+              className="md:hidden mt-2 p-4 rounded-2xl bg-[#121318]/95 backdrop-blur-xl border border-[#252830] shadow-2xl flex flex-col gap-3 overflow-hidden z-50"
             >
-              <div className="flex flex-col gap-3 font-mono text-xs uppercase tracking-widest text-[#D7E2EA]">
+              <div className="flex flex-col gap-1.5 font-mono text-xs uppercase tracking-widest text-[#D7E2EA]">
                 <a
                   href="#about"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#about'); }}
-                  className="py-2 px-3 rounded-lg hover:bg-white/5 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
+                  className="min-h-[44px] py-2.5 px-3 rounded-xl hover:bg-white/5 active:bg-white/10 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
                 >
                   <span>01. About Me</span>
                   <span className="text-white/30">&rarr;</span>
@@ -85,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 <a
                   href="#skills"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#skills'); }}
-                  className="py-2 px-3 rounded-lg hover:bg-white/5 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
+                  className="min-h-[44px] py-2.5 px-3 rounded-xl hover:bg-white/5 active:bg-white/10 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
                 >
                   <span>02. Skills &amp; Stack</span>
                   <span className="text-white/30">&rarr;</span>
@@ -93,7 +94,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 <a
                   href="#projects"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#projects'); }}
-                  className="py-2 px-3 rounded-lg hover:bg-white/5 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
+                  className="min-h-[44px] py-2.5 px-3 rounded-xl hover:bg-white/5 active:bg-white/10 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
                 >
                   <span>03. Featured Projects</span>
                   <span className="text-white/30">&rarr;</span>
@@ -101,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 <a
                   href="#contact"
                   onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-                  className="py-2 px-3 rounded-lg hover:bg-white/5 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
+                  className="min-h-[44px] py-2.5 px-3 rounded-xl hover:bg-white/5 active:bg-white/10 hover:text-[#38BDF8] transition-colors flex items-center justify-between"
                 >
                   <span>04. Contact Nilesh</span>
                   <span className="text-white/30">&rarr;</span>
@@ -113,7 +114,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                   href="/nilesh_resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-[#38BDF8] hover:underline"
+                  className="min-h-[40px] flex items-center gap-1.5 text-xs text-[#38BDF8] hover:underline px-1"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Resume (PDF)</span>
@@ -126,20 +127,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
       </FadeIn>
 
       {/* Main Hero Content Area Grid */}
-      <div className="w-full max-w-7xl mx-auto my-auto py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center z-10">
+      <div className="w-full max-w-7xl mx-auto my-auto py-6 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center z-10">
         
         {/* Left Column (Text, Tagline, CTA Buttons) */}
-        <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6">
+        <div className="lg:col-span-7 flex flex-col gap-3.5 sm:gap-6">
           
           <FadeIn delay={0.1} y={30}>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A1C23] border border-[#B600A8]/40 text-[#38BDF8] font-mono text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest max-w-full">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1A1C23] border border-[#B600A8]/40 text-[#38BDF8] font-mono text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest max-w-full">
               <span className="w-2 h-2 rounded-full bg-[#10B981] animate-ping shrink-0" />
               <span className="truncate">Available for AI &amp; Full Stack Development</span>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.15} y={40}>
-            <h1 className="hero-heading font-black uppercase tracking-tight leading-none text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="hero-heading font-black uppercase tracking-tight leading-[0.98] text-[clamp(2.3rem,10vw,6rem)]">
               Hi, I'm <br />
               <span className="text-white">Nilesh Mali</span>
             </h1>
@@ -194,14 +195,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
         </div>
 
         {/* Right Column (User's Mockup Image with perfect aspect ratio fit) */}
-        <div className="lg:col-span-5 flex justify-center relative mt-4 lg:mt-0">
+        <div className="lg:col-span-5 flex justify-center relative mt-2 mb-3 lg:my-0">
           
           {/* Background Ambient Glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-[#B600A8]/30 blur-[80px] sm:blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 sm:w-80 h-56 sm:h-80 rounded-full bg-[#B600A8]/30 blur-[70px] sm:blur-[100px] pointer-events-none" />
 
-          <FadeIn delay={0.4} y={30} className="relative z-10 w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[480px]">
+          <FadeIn delay={0.4} y={30} className="relative z-10 w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[480px]">
             <Magnet padding={80} strength={2} className="w-full">
-              <div className="relative group w-full aspect-[1.58/1] rounded-[20px] sm:rounded-[24px] p-1 sm:p-1.5 bg-gradient-to-b from-[#B600A8] via-[#7621B0] to-[#38BDF8] shadow-[0_0_60px_rgba(182,0,168,0.4)] hover:shadow-[0_0_100px_rgba(56,189,248,0.7)] transition-all duration-700">
+              <div className="relative group w-full aspect-[1.58/1] rounded-[20px] sm:rounded-[24px] p-1 sm:p-1.5 bg-gradient-to-b from-[#B600A8] via-[#7621B0] to-[#38BDF8] shadow-[0_0_50px_rgba(182,0,168,0.4)] hover:shadow-[0_0_100px_rgba(56,189,248,0.7)] transition-all duration-700">
                 <div className="relative w-full h-full rounded-[16px] sm:rounded-[18px] overflow-hidden bg-[#0C0C0C]">
                   <img
                     src="/nilesh_workspace.jpg"
@@ -211,7 +212,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenContact }) => {
                 </div>
 
                 {/* Floating Tech Code Badge */}
-                <div className="absolute -bottom-2 right-2 sm:right-4 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#0C0C0C]/90 backdrop-blur-md border border-white/20 shadow-2xl flex items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs text-[#38BDF8]">
+                <div className="absolute -bottom-3 right-3 sm:right-4 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-[#0C0C0C]/95 backdrop-blur-md border border-white/20 shadow-2xl flex items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-xs text-[#38BDF8]">
                   <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B600A8]" />
                   <span>&lt;/&gt; CODE. BUILD. DEPLOY.</span>
                 </div>

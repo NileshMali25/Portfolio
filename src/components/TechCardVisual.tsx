@@ -16,7 +16,7 @@ export const TechCardVisual: React.FC<TechCardVisualProps> = ({
   iconPath
 }) => {
   return (
-    <div className="w-full h-full relative overflow-hidden bg-[#121318] p-6 flex flex-col justify-between select-none">
+    <div className="w-full h-full relative overflow-hidden bg-[#121318] p-4 sm:p-6 flex flex-col justify-between select-none">
       {/* Background Gradient & Blur Orb */}
       <div
         className="absolute -top-10 -right-10 w-48 h-48 rounded-full blur-3xl opacity-30 pointer-events-none"
@@ -39,15 +39,15 @@ export const TechCardVisual: React.FC<TechCardVisualProps> = ({
       {/* Top Header Row */}
       <div className="relative z-10 flex items-center justify-between">
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center border border-white/10"
+          className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center border border-white/10"
           style={{ background: '#1A1C23', color: gradientStart }}
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
             <path d={iconPath} />
           </svg>
         </div>
         <span
-          className="px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase border"
+          className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-mono font-bold tracking-widest uppercase border"
           style={{
             background: `${gradientStart}20`,
             color: '#D7E2EA',
@@ -59,17 +59,17 @@ export const TechCardVisual: React.FC<TechCardVisualProps> = ({
       </div>
 
       {/* Title & Subtitle */}
-      <div className="relative z-10 mt-3 sm:mt-4">
-        <h4 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+      <div className="relative z-10 mt-2 sm:mt-4">
+        <h4 className="text-base sm:text-xl font-bold text-white tracking-tight leading-snug">
           {title}
         </h4>
-        <p className="text-xs sm:text-sm text-[#94A3B8] font-normal mt-1">
+        <p className="text-[11px] sm:text-sm text-[#94A3B8] font-normal mt-0.5 sm:mt-1 line-clamp-1">
           {subtitle}
         </p>
       </div>
 
       {/* Interactive Progress Line */}
-      <div className="relative z-10 w-full mt-4">
+      <div className="relative z-10 w-full mt-2.5 sm:mt-4">
         <div className="w-full h-1 bg-[#262934] rounded-full overflow-hidden">
           <div
             className="h-full rounded-full"

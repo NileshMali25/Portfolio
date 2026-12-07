@@ -22,6 +22,11 @@ export const Magnet: React.FC<MagnetProps> = ({
   const magnetRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Disable magnetic cursor tracking on touch-only devices to prevent tap jitter
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       if (!magnetRef.current) return;
 
